@@ -8,9 +8,9 @@ Aquest petit projecte mostra com executar el navegador **Firefox** dins d’un c
 
 **Repositori:** [https://github.com/zoquero/firefox-confinat](https://github.com/zoquero/firefox-confinat)
 
-## **Descripció**
+## Descripció
 
-### **Quina és la necessitat?**
+### Quina és la necessitat?
 Si navegant accedim a un lloc maliciós i un antivirus no atura els atacs existeix el risc que el navegador sigui compromès. Si això passa en el sistema *host*, l’atacant podria utilitzar la sessió de l'usuari per a:
 
 * Llegir o modificar fitxers del sistema.
@@ -27,7 +27,7 @@ Aquest document mostra com resoldre-ho aïllant el navegador amb *rootless podma
 
 ---
 
-### **Avantatges d'aïllar-ho amb *rootless podman* **
+### Avantatges d'aïllar-ho amb *rootless podman*
 
 * Permet aconseguir que el contenidor corri com un usuari **no privilegiat**. Evitar l'ús de *root* al contenidor en millora la seguretat
 * No hi ha accés directe al *host* ni risc d'escalada de privilegis.
@@ -45,9 +45,9 @@ Aquest document mostra com resoldre-ho aïllant el navegador amb *rootless podma
 
 ---
 
-## **Com confinar Firefox en un contenidor amb *rootless podman* **
+## Com confinar Firefox en un contenidor amb *rootless podman*
 
-### Pas 1) **Instal·lació de paquets al *host***
+### Pas 1) Instal·lació de paquets al *host*
 Instal·lem els paquets al *host*:
 
 * *buildah* per a construir la imatge del contenidor
@@ -59,7 +59,7 @@ sudo apt-get install buildah podman
 
 ---
 
-### Pas 2) **Construcció de la imatge de contenidors**
+### Pas 2) Construcció de la imatge de contenidors
 Creem una imatge de contenidors basada en Debian amb Firefox.
 
 És recomanable guardar aquestes comandes a un fitxer com **bin/construeix_firefox_confinat.sh** i donar-li permís d'execució doncs facilitarà la reconstrucció en qualsevol moment.
@@ -132,7 +132,7 @@ buildah rm $BUILD_CONTAINER
 
 ---
 
-### Pas 3) **Execució del contenidor**
+### Pas 3) Execució del contenidor
 Executem el contenidor amb aquestes comandes. És recomanable guardar-les a un fitxer com **bin/inicia_firefox_confinat.sh** i li'n donis permís d'execució doncs després ho podràs aprofitar per a fer-te una *entrada d'escriptori* :
 
 
@@ -180,7 +180,7 @@ echo "Firefox ha finalitzat."
 
 ## Algunes operacions útils relacionades:
 
-### **Com actualitzar el navegador i tot el contenidor**
+### Com actualitzar el navegador i tot el contenidor
 
 Quan vulguis actualitzar Firefox i tot el programari sota ell només cal repetir la secció de construcció de la imatge, doncs la sobre-escriu. Si has guardat les comandes a un script pots executar-lo i les següents execucions del contenidor ja utilitzaran la nova imatge.
 
@@ -190,7 +190,7 @@ bin/construeix_firefox_confinat.sh
 
 ---
 
-### **Com iniciar un shell al mateix contenidor on està corrent Firefox**
+### Com iniciar un shell al mateix contenidor on està corrent Firefox
 
 És molt útil per depuració i per satisfer curiositats:
 ```
@@ -199,7 +199,7 @@ podman exec -it firefox-confinat /bin/bash
 
 ---
 
-### **Com accedir a la carpeta de descàrregues del contenidor des del *host***
+### Com accedir a la carpeta de descàrregues del contenidor des del *host*
 Les descàrregues fetes des del navegador quedaran a alguna carpeta com:
 ```
 $HOME/firefox-confinat-llar/Baixades
@@ -207,7 +207,7 @@ $HOME/firefox-confinat-llar/Baixades
 
 ---
 
-### **Algunes comandes útils de podman**
+### Algunes comandes útils de podman
 
 * Com llistar tots els contenidors d'aquest usuari del *host*, siguin iniciats o aturats:
 ```
@@ -236,7 +236,7 @@ podman info
 
 ---
 
-### **Com veure l'espai ocupat pel contenidor al *host***
+### Com veure l'espai ocupat pel contenidor al *host*
 
 Una diferència interessant entre Docker i podman és que, com a podman els contenidors són processos que els executa l'usuari (no el root) les seves dades són dades de l'usuari i les crea a la carpeta de l'usuari, en concret a la carpeta:
 ```
@@ -254,7 +254,7 @@ Si utilitzes Docker, en canvi, tota aquesta informació la trobaràs estructurad
 
 ---
 
-### **Com integrar-ho amb GNOME (enllaç al Dash)**
+### Com integrar-ho amb GNOME (enllaç al Dash)
 Pots associar-hi una icona a GNOME i que aparegui al *Dash* com una aplicació més, que aparegui quan cerques aplicacions del *Dash* com "***Firefox confinat***" i que puguis fixar-la al *Dash* si ho prefereixes. Per a aconseguir-hi has de crear un fitxer `.desktop`:
 
 ```
@@ -277,7 +277,7 @@ Categories=Network;WebBrowser;
 
 ---
 
-### **Com fer-ho des de Windows**
+### Com fer-ho des de Windows
 No ho he provat, però hauria de poder-se fer utilitzant el **Windows Subsystem for Linux** versió 2 (**WSL2**).
 
 Probablement requereixi establir alguna configuració a l'entorn abans d'invocar a *podman*, doncs WSLg (Windows Subsystem for Linux GUI) integra Wayland, X11 i PulseAudio perquè les apps GUI de Linux apareguin com finestres natives de Windows i aquests 3 components s'exposen dins WSL mitjançant sockets:
@@ -293,7 +293,7 @@ Si algú m'ajuda a provar-ho ho actualitzaré.
 
 ---
 
-### **Com generar un PDF a partir d'aquest MarkDown**
+### Com generar un PDF a partir d'aquest MarkDown
 
 Es pot fer instal·lant un conversor com pandoc i un motor LaTeX:
 ```
