@@ -84,7 +84,7 @@ buildah run $BUILD_CONTAINER -- bash -c " \
   apt update && \
 
   # Paquets de sistema, Firefox i locale
-  # Utilitzem el "Firefox Extended Support Release":
+  # Utilitzem el 'Firefox Extended Support Release':
   apt install -y tzdata locales wget xauth libdbus-1-3 libnss3 libasound2 libglib2.0-0 \
     libcanberra-gtk-module dbus-x11 firefox-esr firefox-esr-l10n-ca && \
 
@@ -160,6 +160,9 @@ echo "Iniciant Firefox confinat amb Podman..."
 
 # Nota: No cal redefinir el display:
 # export DISPLAY="${DISPLAY:-:0}"
+
+# Concedim permís de visualització al sistema X de l'usuari local.
+xhost +local:$(id -un) > /dev/null
 
 # Executem el contenidor:
 podman run --rm \
